@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyrepo-multigraph"
+version = "0.1.0"
+description = "Static ingestion of Python repositories into a schema-stable directed multigraph."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Fernando Betancourt Moreno" },
+]
+keywords = ["python", "ast", "multigraph", "static-analysis", "software-architecture"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.optional-dependencies]
+networkx = ["networkx>=3.2"]
+dev = ["ruff==0.16.1"]
+
+[project.scripts]
+pyrepo-multigraph = "pyrepo_multigraph.cli:main"
+
+[project.urls]
+Homepage = "https://www.aicode.fbetancourt.work"
+Repository = "https://github.com/Betancourt1/pyrepo-multigraph"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+exclude = ["tests/fixtures"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "PLC", "PLE", "PLW", "RUF", "UP"]
